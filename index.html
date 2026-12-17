@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asanka Barima – Fresh vegetarian carryout</title>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Space+Grotesk:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#top"><img src="images1/logo.png" alt="Asanka Barima" width="640" height="557"></a>
+  <nav id="nav" aria-label="Main">
+    <a href="#menu">Menu</a><a href="#checkout" id="navOrder">Order<span id="navCount"></span></a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</header>
+
+<main id="top">
+<div id="home">
+  <div class="hero stripes">
+    <h1 class="script"><span class="s1">Asanka</span> <span class="s2">Barima</span></h1>
+    <svg class="bowl" id="heroBowl" viewBox="0 0 400 400" role="img" aria-label="Bowl of vegetable curry"></svg>
+    <p class="tag"></p>
+    <div class="btns"><a class="btn" href="#menu">Order carryout</a><a class="btn ghost" href="#checkout">View my order</a></div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div>CHECKCHECK ✦ KHEBAB/SUYA ✦ JOLLOF ✦ WAAKYE ✦ SOUPS ✦ SOBOLO ✦ MEATPIE ✦ FUFU ✦ BANKU ✦  CARRYOUT ONLY ✦&nbsp;</div></div>
+
+  <section id="menu">
+    <h2>Today’s menu</h2>
+    <p class="lead">Carryout only. Make each dish your own, then pay with Zelle or Chime.</p>
+    <div class="tabs" role="group" aria-label="Menu categories">
+      <button class="tab" data-f="all" aria-pressed="true">All</button>
+      <!-- Each tab shows the dishes whose data-cat matches its data-f. The tab's text is also shown as the dish "type" in the popup. -->
+      <button class="tab" data-f="meals" aria-pressed="false">Meals</button>
+      <button class="tab" data-f="soups" aria-pressed="false">Soups</button>
+      <button class="tab" data-f="pastries" aria-pressed="false">Pastries</button>
+      <button class="tab" data-f="drinks" aria-pressed="false">Drinks</button>
+    </div>
+    <div class="grid" id="grid">
+    <!--
+      ============ YOUR MENU ============
+      Each <article class="dish"> ... </article> block below is one dish.
+      - Reorder: cut and paste whole blocks.   - Add: copy a block and change it.   - Remove: delete the block.
+      - data-cat="..." decides which tab the dish appears under (meals, soups, pastries, drinks).
+      - Sold out: add data-stock="out" to the <article>, e.g. <article class="dish" data-cat="meals" data-stock="out">
+      - If CONFIG.menuSheetUrl is set (near the top of the script), the menu comes from the Google Sheet instead,
+        and this HTML menu is only shown if the sheet can't be reached.
+      - dish-price: write it like $15.00
+      - Inside "dish-popup":
+          popup-desc      = the text shown under the dish name in the popup
+          <h4> and <p>    = headings and hints, write whatever you like
+          popup-includes  = pictures of what comes with the dish (just for show)
+          popup-remove    = things customers can tap to take off the plate. Free by default;
+                            to knock money off, add a price in <b>, e.g. <li>Chicken <b>-$3.00</b></li>
+          popup-extras    = add-ons; put the price in <b>, e.g. <b>+$2.00</b> or <b>Free</b>
+        You can delete any of these lists if a dish doesn't need them.
+    -->
+
+    <!-- ===== JOLLOF RICE ===== -->
+    <article class="dish" data-cat="meals">
+      <img class="dish-img" src="images1/jollof.png" alt="Jollof rice with fried chicken drumsticks, salad with egg and baked beans, and shito">
+      <h3 class="dish-name">Jollof Rice</h3>
+      <p class="dish-desc">Smoky jollof rice with fried chicken drumsticks, salad and shito.</p>
+      <p class="dish-price">$25.00</p>
+
+      <!-- POPUP for this dish (shown when someone taps "Add to order") -->
+      <div class="dish-popup" hidden>
+        <p class="popup-desc">Our smoky party jollof, served with two crispy chicken drumsticks, fresh salad with boiled egg and baked beans, and shito.</p>
+        <h4>This plate includes:</h4>
+        <ul class="popup-includes">
+          <li>Jollof rice</li>
+          <li>Chicken drumsticks</li>
+          <li>Salad</li>
+          <li>Boiled egg</li>
+          <li>Baked beans</li>
+          <li>Shito</li>
+        </ul>
+        <h4>Remove items:</h4>
+        <p>Tap anything you don't want on your plate.</p>
+        <ul class="popup-remove">
+          <li>Jollof rice</li>
+          <li>Chicken drumsticks</li>
+          <li>Salad</li>
+          <li>Boiled egg</li>
+          <li>Baked beans</li>
+          <li>Shito</li>
+        </ul>
+        <h4>Add extras:</h4>
+        <ul class="popup-extras">
+          <li>Extra drumstick <b>+$3.00</b></li>
+          <li>Fried plantain <b>+$2.00</b></li>
+          <li>Extra shito <b>Free</b></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ===== FRIED RICE ===== -->
+    <article class="dish" data-cat="meals">
+      <img class="dish-img" src="images1/fried-rice.png" alt="Fried rice with chicken drumsticks, salad, baked beans and shito">
+      <h3 class="dish-name">Fried Rice</h3>
+      <p class="dish-desc">Fried rice with crispy chicken drumsticks, salad, baked beans and shito.</p>
+      <p class="dish-price">$25.00</p>
+
+      <!-- POPUP for this dish (shown when someone taps "Add to order") -->
+      <div class="dish-popup" hidden>
+        <p class="popup-desc">Fried rice served with two crispy chicken drumsticks, fresh salad, baked beans and shito.</p>
+        <h4>This plate includes:</h4>
+        <ul class="popup-includes">
+          <li>Fried rice</li>
+          <li>Chicken drumsticks</li>
+          <li>Salad</li>
+          <li>Baked beans</li>
+          <li>Shito</li>
+        </ul>
+        <h4>Remove items:</h4>
+        <p>Tap anything you don't want on your plate.</p>
+        <ul class="popup-remove">
+          <li>Fried rice</li>
+          <li>Chicken drumsticks</li>
+          <li>Salad</li>
+          <li>Baked beans</li>
+          <li>Shito</li>
+        </ul>
+        <h4>Add extras:</h4>
+        <ul class="popup-extras">
+          <li>Extra drumstick <b>+$3.00</b></li>
+          <li>Boiled egg <b>+$1.00</b></li>
+        </ul>
+      </div>
+    </article>
+
+    
+
+    <!-- ===== BANKU &AMP; FRIED FISH ===== -->
+    <article class="dish" data-cat="meals">
+      <img class="dish-img" src="images1/kenkey.png" alt="Banku with fried fish, omelette, shito, pepper sauce and fresh vegetables">
+      <h3 class="dish-name">Banku &amp; Fried Fish</h3>
+      <p class="dish-desc">Banku with fried fish, omelette, shito, pepper sauce and fresh vegetables.</p>
+      <p class="dish-price">$25.00</p>
+
+      <!-- POPUP for this dish (shown when someone taps "Add to order") -->
+      <div class="dish-popup" hidden>
+        <p class="popup-desc">Banku served with crispy fried fish, omelette, shito, fresh pepper sauce, tomato, onion and cucumber.</p>
+        <h4>This plate includes:</h4>
+        <ul class="popup-includes">
+          <li>Banku</li>
+          <li>Fried fish</li>
+          <li>Omelette</li>
+          <li>Shito</li>
+          <li>Pepper sauce</li>
+          <li>Fresh vegetables</li>
+        </ul>
+        <h4>Remove items:</h4>
+        <p>Tap anything you don't want on your plate.</p>
+        <ul class="popup-remove">
+          <li>Banku</li>
+          <li>Fried fish</li>
+          <li>Omelette</li>
+          <li>Shito</li>
+          <li>Pepper sauce</li>
+          <li>Fresh vegetables</li>
+        </ul>
+        <h4>Add extras:</h4>
+        <ul class="popup-extras">
+          <li>Extra banku <b>+$2.00</b></li>
+          <li>Extra fish <b>+$4.00</b></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ===== RED RED ===== -->
+    <article class="dish" data-cat="meals">
+      <img class="dish-img" src="images1/red-red.png" alt="Red red bean stew with fried plantain and gari">
+      <h3 class="dish-name">Red Red</h3>
+      <p class="dish-desc">Bean stew in red palm oil with fried plantain and gari.</p>
+      <p class="dish-price">$25.00</p>
+
+      <!-- POPUP for this dish (shown when someone taps "Add to order") -->
+      <div class="dish-popup" hidden>
+        <p class="popup-desc">Black-eyed bean stew cooked in red palm oil, with sweet fried plantain and gari.</p>
+        <h4>This plate includes:</h4>
+        <ul class="popup-includes">
+          <li>Bean stew</li>
+          <li>Fried plantain</li>
+          <li>Gari</li>
+        </ul>
+        <h4>Remove items:</h4>
+        <p>Tap anything you don't want on your plate.</p>
+        <ul class="popup-remove">
+          <li>Bean stew</li>
+          <li>Fried plantain</li>
+          <li>Gari</li>
+        </ul>
+        <h4>Add extras:</h4>
+        <ul class="popup-extras">
+          <li>Extra plantain <b>+$2.00</b></li>
+          <li>Boiled egg <b>+$1.00</b></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ===== KEBAB / SUYA ===== -->
+    <article class="dish" data-cat="meals">
+      <img class="dish-img" src="images1/kebab.png" alt="Spicy beef kebabs on skewers with red onion">
+      <h3 class="dish-name">Kebab / Suya</h3>
+      <p class="dish-desc">Spicy grilled beef skewers with red onion and suya spice.</p>
+      <p class="dish-price">$20.00</p>
+
+      <!-- POPUP for this dish (shown when someone taps "Add to order") -->
+      <div class="dish-popup" hidden>
+        <p class="popup-desc">Grilled beef skewers coated in suya spice and served with sliced red onion.</p>
+        <h4>Your kebab includes:</h4>
+        <ul class="popup-includes">
+          <li>Beef skewers</li>
+          <li>Red onion</li>
+          <li>Suya spice</li>
+        </ul>
+        <h4>Remove items:</h4>
+        <p>Tap anything you don't want on your plate.</p>
+        <ul class="popup-remove">
+          <li>Beef skewers</li>
+          <li>Red onion</li>
+          <li>Suya spice</li>
+        </ul>
+        <h4>Add extras:</h4>
+        <ul class="popup-extras">
+          <li>Extra skewer <b>+$2.50</b></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ===== LIGHT SOUP ===== -->
+    <article class="dish" data-cat="soups">
+      <img class="dish-img" src="images1/light-soup.png" alt="Light soup with chicken, tripe, fish and boiled eggs">
+      <h3 class="dish-name">Light Soup</h3>
+      <p class="dish-desc">Light soup with chicken, tripe, fish and boiled eggs.</p>
+      <p class="dish-price">$30.00</p>
+
+      <!-- POPUP for this dish (shown when someone taps "Add to order") -->
+      <div class="dish-popup" hidden>
+        <p class="popup-desc">A rich, peppery light soup loaded with chicken, tripe, fish and boiled eggs.</p>
+        <h4>Your soup includes:</h4>
+        <ul class="popup-includes">
+          <li>Light soup</li>
+          <li>Chicken</li>
+          <li>Tripe</li>
+          <li>Fish</li>
+          <li>Boiled eggs</li>
+        </ul>
+        <h4>Remove items:</h4>
+        <p>Tap anything you don't want on your plate.</p>
+        <ul class="popup-remove">
+          <li>Light soup</li>
+          <li>Chicken</li>
+          <li>Tripe</li>
+          <li>Fish</li>
+          <li>Boiled eggs</li>
+        </ul>
+        <h4>Add extras:</h4>
+        <ul class="popup-extras">
+          <li>Fufu <b>+$3.00</b></li>
+          <li>Rice ball (omo tuo) <b>+$3.00</b></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ===== MEAT PIE ===== -->
+    <article class="dish" data-cat="pastries">
+      <img class="dish-img" src="images1/meat-pies.png" alt="A bowl of golden baked meat pies">
+      <h3 class="dish-name">Meat Pie</h3>
+      <p class="dish-desc">Golden, flaky pastry filled with spiced minced meat.</p>
+      <p class="dish-price">$15.00</p>
+
+      <!-- POPUP for this dish (shown when someone taps "Add to order") -->
+      <div class="dish-popup" hidden>
+        <p class="popup-desc">Freshly baked, flaky pastry filled with spiced minced meat. Price is per pie.</p>
+      </div>
+    </article>
+
+    <!-- ===== SOBOLO ===== -->
+    <article class="dish" data-cat="drinks">
+      <img class="dish-img" src="images1/sobolo.png" alt="Sobolo hibiscus drink with fruit and ice">
+      <h3 class="dish-name">Sobolo</h3>
+      <p class="dish-desc">Chilled hibiscus drink with fruit and ice.</p>
+      <p class="dish-price">$10.00</p>
+
+      <!-- POPUP for this dish (shown when someone taps "Add to order") -->
+      <div class="dish-popup" hidden>
+        <p class="popup-desc">Our chilled hibiscus drink, spiced and served over ice with fresh fruit.</p>
+        <h4>Your drink includes:</h4>
+        <ul class="popup-includes">
+          <li>Hibiscus</li>
+          <li>Ginger</li>
+          <li>Fruit</li>
+          <li>Ice</li>
+        </ul>
+        <h4>Remove items:</h4>
+        <p>Tap anything you don't want on your plate.</p>
+        <ul class="popup-remove">
+          <li>Hibiscus</li>
+          <li>Ginger</li>
+          <li>Fruit</li>
+          <li>Ice</li>
+        </ul>
+        <h4>Add extras:</h4>
+        <ul class="popup-extras">
+          <li>Large size <b>+$2.00</b></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+    <div class="more"><a class="btn ghost" href="#checkout">View my order</a></div>
+  </section>
+</div>
+
+<div id="checkout" class="co" hidden>
+  <a class="back" href="#menu">Back to menu</a>
+  <div id="coForm">
+    <h2>Your order</h2>
+    <p class="lead">Carryout only. Pay with Zelle or Chime, then place your order.</p>
+    <div class="panel" id="sum"></div>
+
+    <form id="form">
+      <h3>Your details</h3>
+      <label>Name<input required name="name" id="cName" autocomplete="name"></label>
+      <label>Phone<input required type="tel" id="cPhone" autocomplete="tel" inputmode="tel"></label>
+      <label>Email<input type="email" id="cEmail" autocomplete="email"></label>
+      <label>Pickup time
+        <select id="cTime"><option>As soon as possible</option><option>In 30 minutes</option><option>In 1 hour</option><option>In 2 hours</option></select>
+      </label>
+      <label>Notes for your order (optional)<input id="cNote" maxlength="200"></label>
+
+      <h3>Order confirmation</h3>
+      <fieldset>
+        <legend class="hint" style="margin-bottom:10px">Send my order confirmation by</legend>
+        <div class="choices">
+          <label><input type="radio" name="conf" value="Email" checked><span>Email</span></label>
+          <label><input type="radio" name="conf" value="Text message"><span>Text message</span></label>
+        </div>
+      </fieldset>
+
+      <h3>Pay</h3>
+      <fieldset>
+        <legend class="hint" style="margin-bottom:10px">Pay with</legend>
+        <div class="choices">
+          <label><input type="radio" name="pay" value="Zelle" checked><span>Zelle</span></label>
+          <label><input type="radio" name="pay" value="Chime"><span>Chime</span></label>
+        </div>
+      </fieldset>
+      <div class="paybox" id="payBox"></div>
+
+      <button class="btn" id="place" type="submit" style="justify-self:start;margin-top:10px">I’ve paid, place my order</button>
+      <p class="hint">Your order is ready once we see your payment.</p>
+    </form>
+  </div>
+  <div id="done" class="done" hidden></div>
+</div>
+</main>
+
+<!-- Popup text shared by every dish. Edit the words in quotes. -->
+<dialog id="dlg" aria-label="Customize your dish"
+  data-price-label="price"
+  data-type-label="type"
+  data-count-label="items"
+  data-note-label="Note for this dish"
+  data-note-placeholder="Allergies, spice level, anything else"
+  data-add-label="Add to order"
+  data-includes-title="This plate includes:"
+  data-remove-title="Remove items:"
+  data-remove-hint="Tap anything you don't want on your plate."
+  data-extras-title="Add extras:"
+  data-soldout-label="Sold out"><div class="dwrap" id="dlgBody"></div></dialog>
+
+<button class="btn cbar" id="cbar" hidden></button>
+
+<footer>
+  <div class="logo"><img src="images1/logo.png" alt="Asanka Barima" width="640" height="557"></div>
+  <p>Fresh vegetarian food, loved worldwide.</p>
+  <div class="social" id="social"></div>
+  <p class="contact" id="contact"></p>
+  <p>Carryout only. Open daily, 11:00 to 22:00.</p>
+  <p>© 2026 Asanka Barima. Made with plenty of vegetables.</p>
+</footer>
+
+<script>
+/* ---- Edit these before you publish ---- */
+var CONFIG={
+  name:'Asanka Barima',
+  zelle:'YOUR-ZELLE-EMAIL-OR-PHONE',
+  chimeUrl:'https://chime.com/pay/YOURCASHTAG',
+  chimeLabel:'$YOURCASHTAG',
+  bizPhone:'+10000000000',
+  bizEmail:'orders@example.com',
+  instagram:'https://instagram.com/YOURHANDLE',
+  tiktok:'https://tiktok.com/@YOURHANDLE',
+  taxRate:0,
+  /* Menu from Google Sheets: paste the sheet's "Publish to web" CSV link between the quotes.
+     Leave it empty to use the menu written in this HTML file instead. */
+  menuSheetUrl:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQjj6z3TE3xap-I5WLk1D3vE7PkZDBxZjaL0Mk1nwZNEi4foG29EtuhAJ_FabEqEXG-5o_s9xlwU00C/pub?output=csv'
+};
+
+var R=function(s){var x=Math.sin(s)*10000;return x-Math.floor(x)};
+var $=function(id){return document.getElementById(id)};
+var fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+var money=function(n){return fmt.format(n)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+
+/* ---- menu data is read from the dish blocks in the HTML (#grid) ---- */
+var grid=$('grid');
+function price(t){var n=parseFloat(String(t||'').replace(/[^0-9.]/g,''));return isNaN(n)?0:n}
+/* a list item like "Extra chicken <b>+$4.00</b>" -> ['Extra chicken', 4]; sign makes removal prices count as money off */
+function priced(li,sign){var b=li.querySelector('b'),c=li.cloneNode(true),cb=c.querySelector('b');if(cb)cb.remove();return [c.textContent.trim(),b?sign*price(b.textContent):0]}
+function txt(el,sel){var x=el.querySelector(sel);return x?x.textContent.trim():''}
+var CATN={};
+document.querySelectorAll('.tab').forEach(function(t){CATN[t.dataset.f]=t.textContent.trim()});
+/* match a category written as "meals" or "Meals" to its tab */
+function catKey(c){
+  c=String(c||'').trim().toLowerCase();
+  for(var k in CATN)if(k===c||CATN[k].toLowerCase()===c)return k;
+  return c;
+}
+var dishes=[],cart=[];
+function readMenu(){
+  dishes=[].map.call(grid.querySelectorAll('.dish'),function(el,i){
+    var img=el.querySelector('.dish-img'),pop=el.querySelector('.dish-popup');
+    var d={el:el,cat:catKey(el.dataset.cat),name:txt(el,'.dish-name'),desc:txt(el,'.dish-desc'),price:price(txt(el,'.dish-price')),
+      img:img?img.getAttribute('src'):'',alt:img?img.getAttribute('alt')||'':'',pop:pop,inc:[],rmv:[],ext:[],
+      out:/^(out|no|soldout|sold out)$/i.test(el.dataset.stock||'')};
+    el.classList.toggle('soldout',d.out);
+    if(pop){
+      pop.querySelectorAll('.popup-includes li').forEach(function(li){d.inc.push(li.textContent.trim())});
+      pop.querySelectorAll('.popup-remove li').forEach(function(li){d.rmv.push(priced(li,-1))});
+      pop.querySelectorAll('.popup-extras li').forEach(function(li){d.ext.push(priced(li,1))});
+    }
+    var ctl=el.querySelector('.ctl');if(!ctl){ctl=document.createElement('div');ctl.className='ctl';el.appendChild(ctl)}
+    ctl.dataset.i=i;
+    return d;
+  });
+}
+function dishIndex(name){for(var i=0;i<dishes.length;i++)if(dishes[i].name===name)return i;return -1}
+
+/* ---- cart: a list of lines {d:dish index, q, rem:[left out], add:[extras], note}; saved by dish name so menu changes are safe.
+   Dishes that are gone or sold out are dropped from the cart. ---- */
+function loadCart(){
+  var saved=[];
+  try{saved=JSON.parse(localStorage.getItem('ab-cart')||'[]')||[]}catch(e){saved=[]}
+  cart=(Array.isArray(saved)?saved:[]).map(function(l){
+    if(!l||!(l.q>0))return null;
+    var i=dishIndex(l.n);if(i<0||dishes[i].out)return null;
+    return {d:i,q:l.q,rem:Array.isArray(l.rem)?l.rem:[],add:Array.isArray(l.add)?l.add:[],note:typeof l.note==='string'?l.note:''};
+  }).filter(Boolean);
+}
+readMenu();loadCart();
+function save(){try{localStorage.setItem('ab-cart',JSON.stringify(cart.map(function(l){return{n:dishes[l.d].name,q:l.q,rem:l.rem,add:l.add,note:l.note}})))}catch(e){}}
+function unit(l){
+  var d=dishes[l.d],u=d.price;
+  l.add.forEach(function(n){d.ext.forEach(function(e){if(e[0]===n)u+=e[1]})});
+  l.rem.forEach(function(n){d.rmv.forEach(function(e){if(e[0]===n)u+=e[1]})});
+  return Math.max(0,u);
+}
+function modParts(l){
+  var p=[];
+  if(l.rem.length)p.push('No '+l.rem.join(', '));
+  if(l.add.length)p.push('Add '+l.add.join(', '));
+  if(l.note)p.push('Note: '+l.note);
+  return p;
+}
+function count(){return cart.reduce(function(n,l){return n+l.q},0)}
+function subtotal(){return cart.reduce(function(t,l){return t+unit(l)*l.q},0)}
+function tax(){return Math.round(subtotal()*CONFIG.taxRate*100)/100}
+function total(){return subtotal()+tax()}
+function change(k,d){
+  var l=cart[k];if(!l)return;
+  l.q+=d;if(l.q<=0)cart.splice(k,1);
+  save();refresh();
+}
+function addLine(nl){
+  var key=JSON.stringify([nl.d,nl.rem,nl.add,nl.note]);
+  var hit=cart.filter(function(l){return JSON.stringify([l.d,l.rem,l.add,l.note])===key})[0];
+  if(hit)hit.q+=nl.q;else cart.push(nl);
+  save();refresh();
+}
+
+var orderNo='F'+(1000+Math.floor(Math.random()*9000));
+
+/* ---- menu ---- */
+function paintCtl(){
+  grid.querySelectorAll('.ctl').forEach(function(c){
+    var i=+c.dataset.i,q=cart.reduce(function(n,l){return n+(l.d===i?l.q:0)},0);
+    c.innerHTML=dishes[i].out?'<span class="soldout-tag">'+esc(dlgText('soldout','Sold out'))+'</span>':
+      '<button type="button" class="add" data-open="'+i+'">'+esc(dlgText('add','Add to order'))+'</button>'+(q?'<span class="inorder">'+q+' in your order</span>':'');
+  });
+}
+grid.addEventListener('click',function(e){var b=e.target.closest('[data-open]');if(b)openDish(+b.dataset.open)});
+var filter='all';
+function applyFilter(){dishes.forEach(function(d){d.el.classList.toggle('hide',filter!=='all'&&d.cat!==filter)})}
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-pressed',x===t)});
+  filter=t.dataset.f;applyFilter();
+}});
+
+/* ---- dish customizer ---- */
+var dlg=$('dlg'),cur=null;
+function dlgText(k,def){var map={price:'priceLabel',type:'typeLabel',count:'countLabel',note:'noteLabel',ph:'notePlaceholder',add:'addLabel',soldout:'soldoutLabel',incTitle:'includesTitle',rmvTitle:'removeTitle',rmvHint:'removeHint',extTitle:'extrasTitle'};var v=dlg.dataset[map[k]];return v==null?def:v}
+function chipIcon(name){
+  var sd=0,i;for(i=0;i<name.length;i++)sd+=name.charCodeAt(i)*(i+1);
+  var pal=['#e9772a','#4a8a2f','#d22b1e','#e9a23a','#6bb24a','#c8661f','#8b4a2b','#d9c28a','#f08a2c'];
+  var c1=pal[sd%pal.length],c2=pal[(sd*7+3)%pal.length],s='<svg viewBox="0 0 76 76" aria-hidden="true">';
+  for(i=0;i<6;i++){var a=R(sd+i)*6.283,d=R(sd+i*2.3)*18;s+='<circle cx="'+(38+Math.cos(a)*d)+'" cy="'+(38+Math.sin(a)*d)+'" r="'+(7+R(sd+i*5.1)*7)+'" fill="'+(i%2?c1:c2)+'"/>'}
+  return s+'</svg>';
+}
+/* turn the dish's popup HTML into the popup body: headings and text stay as written, the lists become tap-to-choose chips */
+function popupBody(d){
+  if(!d.pop)return '<p class="dd">'+esc(d.desc)+'</p>';
+  var box=document.createElement('div');box.innerHTML=d.pop.innerHTML;
+  if(!box.querySelector('.popup-desc')&&d.desc){var pd=document.createElement('p');pd.className='popup-desc';pd.textContent=d.desc;box.insertBefore(pd,box.firstChild)}
+  box.querySelectorAll('.popup-desc').forEach(function(x){x.classList.add('dd')});
+  box.querySelectorAll('h4').forEach(function(x){x.classList.add('dh')});
+  box.querySelectorAll('p:not(.popup-desc)').forEach(function(x){x.classList.add('hint')});
+  box.querySelectorAll('.popup-includes').forEach(function(ul){
+    var row=document.createElement('div');row.className='rs';var h='';
+    ul.querySelectorAll('li').forEach(function(li){var n=li.textContent.trim();h+='<div class="chip inc"><span class="ci">'+chipIcon(n)+'</span><span class="cn">'+esc(n)+'</span></div>'});
+    row.innerHTML=h;ul.replaceWith(row);
+  });
+  var k=0;
+  box.querySelectorAll('.popup-remove').forEach(function(ul){
+    var row=document.createElement('div');row.className='rs';var h='';
+    ul.querySelectorAll('li').forEach(function(){var e=d.rmv[k];h+='<label class="chip rmv"><input type="checkbox" data-rmv="'+k+'"><span class="ci">'+chipIcon(e[0])+'</span><span class="cn">'+esc(e[0])+'</span><span class="cp">'+(e[1]?'−'+money(-e[1]):'Remove')+'</span></label>';k++});
+    row.innerHTML=h;ul.replaceWith(row);
+  });
+  k=0;
+  box.querySelectorAll('.popup-extras').forEach(function(ul){
+    var row=document.createElement('div');row.className='rs';var h='';
+    ul.querySelectorAll('li').forEach(function(){var e=d.ext[k];h+='<label class="chip ext"><input type="checkbox" data-ext="'+k+'"><span class="ci">'+chipIcon(e[0])+'</span><span class="cn">'+esc(e[0])+'</span><span class="cp">'+(e[1]?'+'+money(e[1]):'Free')+'</span></label>';k++});
+    row.innerHTML=h;ul.replaceWith(row);
+  });
+  return box.innerHTML;
+}
+function openDish(i){
+  var d=dishes[i];if(!d||d.out)return;
+  var cat=CATN[d.cat]||'';cur={i:i,q:1};
+  var h='<div class="dtop"><button type="button" class="dclose" id="dclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="dbody">';
+  if(d.img)h+='<img class="dimg" src="'+esc(d.img)+'" alt="'+esc(d.alt||d.name)+'">';
+  h+='<h3 class="dt">'+esc(d.name)+'</h3>';
+  h+='<div class="dstats"><div><b>'+money(d.price)+'</b><span>'+esc(dlgText('price','price'))+'</span></div>';
+  if(cat)h+='<div><b>'+esc(cat)+'</b><span>'+esc(dlgText('type','type'))+'</span></div>';
+  if(d.inc.length)h+='<div><b>'+d.inc.length+'</b><span>'+esc(dlgText('count','items'))+'</span></div>';
+  h+='</div>';
+  h+=popupBody(d);
+  h+='<label class="dnote">'+esc(dlgText('note','Note for this dish'))+'<input id="dNote" maxlength="140" placeholder="'+esc(dlgText('ph',''))+'"></label></div>';
+  h+='<div class="dfoot"><div class="step"><button type="button" id="dm" aria-label="One less">−</button><b id="dq" aria-live="polite">1</b><button type="button" id="dp" aria-label="One more">+</button></div><button type="button" class="btn" id="dadd"></button></div>';
+  $('dlgBody').innerHTML=h;
+  dlgPrice();
+  dlg.showModal();
+  dlg.scrollTop=0;
+}
+function dlgState(){
+  var d=dishes[cur.i],rem=[],add=[];
+  $('dlgBody').querySelectorAll('[data-rmv]').forEach(function(c){if(c.checked)rem.push(d.rmv[+c.dataset.rmv][0])});
+  $('dlgBody').querySelectorAll('[data-ext]').forEach(function(c){if(c.checked)add.push(d.ext[+c.dataset.ext][0])});
+  return {d:cur.i,q:cur.q,rem:rem,add:add,note:$('dNote').value.trim()};
+}
+function dlgPrice(){var s=dlgState();$('dq').textContent=cur.q;$('dadd').textContent=dlgText('add','Add to order')+' · '+money(unit(s)*cur.q)}
+dlg.addEventListener('change',dlgPrice);
+dlg.addEventListener('click',function(e){
+  if(e.target===dlg){dlg.close();return}
+  var bt=e.target.closest('button'),id=bt?bt.id:'';
+  if(id==='dclose')dlg.close();
+  else if(id==='dm'){if(cur.q>1){cur.q--;dlgPrice()}}
+  else if(id==='dp'){if(cur.q<20){cur.q++;dlgPrice()}}
+  else if(id==='dadd'){addLine(dlgState());dlg.close()}
+});
+
+/* ---- hero bowl rotation ---- */
+var hb=$('heroBowl'),hi=0;
+/* the slideshow cycles through these photos in order */
+var HERO_PHOTOS=[['images1/jollof.png','Jollof rice with fried chicken drumsticks, salad with egg and baked beans, and shito',0,[-2,-5,410]],['images1/fried-rice.png','Fried rice with chicken drumsticks, salad, baked beans and shito',0,[-2,-2,413,409]],['images1/waakye.png','Waakye with fried plantain, gari, shito, stew and boiled egg'],['images1/sobolo.png','Sobolo (hibiscus drink) with fruit and ice',0,[-4,-42,415]],['images1/kenkey.png','Kenkey with fried fish, omelette, shito, pepper sauce and fresh vegetables',0,[-18,-11,442,420]],['images1/red-red.png','Red red (bean stew) with fried plantain and gari',0,[-3,-7,415]],['images1/light-soup.png','Light soup with chicken, tripe, fish and boiled eggs',0,[-10,-14,424]],['images1/meat-pies.png','A bowl of golden baked meat pies',0,[-2,-4,408]],['images1/kebab.png','Spicy beef kebabs on skewers with red onion',0,[8,-71,415,454]]];
+/* photo entry: [file, description, 1 = draw a black bowl behind it, optional [x,y,width,height] to move/resize it (height defaults to width) in the 400x400 frame] */
+var PLATE='<defs><clipPath id="plateClip"><circle cx="200" cy="200" r="166"/></clipPath><linearGradient id="plateRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4a4a"/><stop offset=".35" stop-color="#1c1c1c"/><stop offset=".7" stop-color="#0b0b0b"/><stop offset="1" stop-color="#2a2a2a"/></linearGradient><radialGradient id="plateWell" cx="50%" cy="50%" r="50%"><stop offset="85%" stop-color="#141414"/><stop offset="100%" stop-color="#050505"/></radialGradient></defs><circle cx="200" cy="200" r="196" fill="url(#plateRim)"/><circle cx="200" cy="200" r="195" fill="none" stroke="#5a5a5a" stroke-opacity=".6" stroke-width="1.5"/><circle cx="200" cy="200" r="172" fill="url(#plateWell)"/><circle cx="200" cy="200" r="172" fill="none" stroke="#000" stroke-opacity=".7" stroke-width="3"/>';
+/* shine sits outside the spinning group so the light stays put while the food turns */
+var SHINE='<g pointer-events="none" fill="none" stroke-linecap="round"><path d="M22.3 152.3A184 184 0 0 1 152.3 22.3" stroke="#fff" stroke-opacity=".55" stroke-width="6"/><path d="M38 118A184 184 0 0 1 72 70" stroke="#fff" stroke-opacity=".85" stroke-width="3"/><path d="M366.8 277.8A184 184 0 0 1 305.5 350.7" stroke="#fff" stroke-opacity=".3" stroke-width="4"/><path d="M33 232A170 170 0 0 0 60 296" stroke="#fff" stroke-opacity=".18" stroke-width="2.5"/></g>';
+var slides=HERO_PHOTOS.length;
+function show(i){
+  if(i<HERO_PHOTOS.length){var p=HERO_PHOTOS[i];hb.innerHTML='<g class="spin">'+(p[2]?PLATE+'<image href="'+p[0]+'" x="22" y="22" width="356" height="356" clip-path="url(#plateClip)"/></g>'+SHINE:'<image href="'+p[0]+'" x="'+(p[3]?p[3][0]:4)+'" y="'+(p[3]?p[3][1]:4)+'" width="'+(p[3]?p[3][2]:392)+'" height="'+(p[3]?(p[3][3]||p[3][2]):392)+'"/></g>');hb.setAttribute('aria-label',p[1])}}
+show(0);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){hb.classList.add('out');setTimeout(function(){hi=(hi+1)%slides;show(hi);hb.classList.remove('out');hb.classList.add('in');setTimeout(function(){hb.classList.remove('in')},700)},600)},2000);
+
+/* ---- checkout ---- */
+var sum=$('sum'),form=$('form');
+function paintSummary(){
+  if(!count()){
+    sum.innerHTML='<div class="empty"><p>Your order is empty.</p><a class="btn" href="#menu">See menu</a></div>';
+    form.hidden=true;return;
+  }
+  form.hidden=false;
+  var h='';
+  cart.forEach(function(l,k){
+    var mods=modParts(l).join(' · ');
+    h+='<div class="line"><div><span class="nm">'+esc(dishes[l.d].name)+'</span>'+(mods?'<div class="mods">'+esc(mods)+'</div>':'')+'</div><div class="step"><button type="button" data-dec="'+k+'" aria-label="Remove one '+esc(dishes[l.d].name)+'">−</button><b>'+l.q+'</b><button type="button" data-inc="'+k+'" aria-label="Add one '+esc(dishes[l.d].name)+'">+</button></div><span class="lt">'+money(unit(l)*l.q)+'</span></div>';
+  });
+  h+='<div class="tr"><span>Subtotal</span><span>'+money(subtotal())+'</span></div>';
+  if(CONFIG.taxRate>0)h+='<div class="tr"><span>Tax</span><span>'+money(tax())+'</span></div>';
+  h+='<div class="tr big"><span>Total</span><span>'+money(total())+'</span></div>';
+  sum.innerHTML=h;
+}
+sum.addEventListener('click',function(e){
+  var b=e.target.closest('[data-inc],[data-dec]');if(!b)return;
+  if(b.dataset.inc!==undefined)change(+b.dataset.inc,1);else change(+b.dataset.dec,-1);
+});
+function payMethod(){return form.querySelector('[name=pay]:checked').value}
+function confMethod(){return form.querySelector('[name=conf]:checked').value}
+function paintPay(){
+  var m=payMethod(),amt=money(total()),memo=orderNo,h;
+  if(m==='Zelle'){
+    h='<div class="amt">'+amt+'</div><div>Open your bank app and send <b>'+amt+'</b> with Zelle to:</div><div class="val">'+esc(CONFIG.zelle)+'</div><div class="row2"><button type="button" class="mini" data-copy="'+esc(CONFIG.zelle)+'">Copy Zelle info</button></div><div class="hint">Put <b>'+memo+'</b> in the memo.</div>';
+  }else{
+    h='<div class="amt">'+amt+'</div><div>Send <b>'+amt+'</b> with Chime to:</div><div class="val">'+esc(CONFIG.chimeLabel)+'</div><div class="row2"><a class="mini" href="'+esc(CONFIG.chimeUrl)+'" target="_blank" rel="noopener">Open Chime link</a><button type="button" class="mini" data-copy="'+esc(CONFIG.chimeUrl)+'">Copy link</button></div><div class="hint">Put <b>'+memo+'</b> in the note.</div>';
+  }
+  $('payBox').innerHTML=h;
+}
+$('payBox').addEventListener('click',function(e){
+  var b=e.target.closest('[data-copy]');if(!b)return;
+  var v=b.dataset.copy,old=b.textContent;
+  function ok(){b.textContent='Copied';setTimeout(function(){b.textContent=old},1600)}
+  try{navigator.clipboard.writeText(v).then(ok,function(){b.textContent='Copy failed'})}catch(err){b.textContent='Copy failed'}
+});
+form.addEventListener('change',function(e){
+  if(e.target.name==='pay')paintPay();
+  if(e.target.name==='conf')$('cEmail').required=confMethod()==='Email';
+});
+$('cEmail').required=true;
+
+function orderText(o){
+  var l=['Order '+o.no+' for '+CONFIG.name,'Name: '+o.name,'Phone: '+o.phone];
+  if(o.email)l.push('Email: '+o.email);
+  l.push('Pickup: '+o.time,'');
+  o.items.forEach(function(it){
+    l.push('- '+it.q+' x '+it.n+': '+money(it.q*it.p));
+    it.mods.forEach(function(m){l.push('    '+m)});
+  });
+  l.push('','Total: '+money(o.total),'Paid with: '+o.pay);
+  if(o.note)l.push('Order note: '+o.note);
+  return l.join('\n');
+}
+var iOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+function smsHref(num,body){return 'sms:'+num+(iOS?'&':'?')+'body='+encodeURIComponent(body)}
+function mailHref(to,subj,body){return 'mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)}
+
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!count())return;
+  var o={no:orderNo,name:$('cName').value.trim(),phone:$('cPhone').value.trim(),email:$('cEmail').value.trim(),time:$('cTime').value,note:$('cNote').value.trim(),conf:confMethod(),pay:payMethod(),total:total(),
+    items:cart.map(function(l){return{n:dishes[l.d].name,q:l.q,p:unit(l),mods:modParts(l)}})};
+  var text=orderText(o),subj='Order '+o.no+' – '+o.name;
+  var own=o.conf==='Email'?mailHref(o.email,'Your '+CONFIG.name+' order '+o.no,'Thanks for your order.\n\n'+text):smsHref(o.phone,'Your '+CONFIG.name+' order.\n\n'+text);
+  var h='<h2>Order placed</h2><p class="lead">Order <b>'+esc(o.no)+'</b> for '+esc(o.name)+'. Pickup: '+esc(o.time.toLowerCase())+'.</p>'+
+   '<div class="notice">One more step: tap a button below so we receive your order.</div>'+
+   '<div class="acts"><a class="btn" href="'+smsHref(CONFIG.bizPhone,text)+'">Text order to '+esc(CONFIG.name)+'</a>'+
+   '<a class="btn ghost" href="'+mailHref(CONFIG.bizEmail,subj,text)+'">Email order to '+esc(CONFIG.name)+'</a>'+
+   '<a class="mini" href="'+own+'">Send myself a copy by '+(o.conf==='Email'?'email':'text')+'</a></div>'+
+   '<div class="panel" style="margin-top:26px">';
+  o.items.forEach(function(it){h+='<div class="line" style="grid-template-columns:1fr auto"><div><span class="nm">'+it.q+' × '+esc(it.n)+'</span>'+(it.mods.length?'<div class="mods">'+esc(it.mods.join(' · '))+'</div>':'')+'</div><span class="lt">'+money(it.q*it.p)+'</span></div>'});
+  if(o.note)h+='<div class="tr"><span>Order note</span><span>'+esc(o.note)+'</span></div>';
+  h+='<div class="tr big"><span>Total</span><span>'+money(o.total)+'</span></div><div class="tr"><span>Paid with</span><span>'+esc(o.pay)+'</span></div></div>'+
+   '<p style="margin-top:28px"><a class="btn ghost" href="#menu">Start a new order</a></p>';
+  $('done').innerHTML=h;
+  $('coForm').hidden=true;$('done').hidden=false;
+  cart=[];save();orderNo='F'+(1000+Math.floor(Math.random()*9000));form.reset();$('cEmail').required=true;
+  refresh();window.scrollTo(0,0);
+});
+
+/* ---- nav, bar, routing ---- */
+var cbar=$('cbar');
+function updateBar(){
+  var n=count(),onCo=location.hash==='#checkout';
+  $('navCount').textContent=n?' ('+n+')':'';
+  cbar.hidden=!n||onCo;
+  cbar.textContent='View order · '+n+(n===1?' item':' items')+' · '+money(total());
+}
+cbar.onclick=function(){location.hash='#checkout'};
+function refresh(){paintCtl();paintSummary();paintPay();updateBar()}
+function route(){
+  var co=location.hash==='#checkout';
+  $('home').hidden=co;$('checkout').hidden=!co;
+  if(co){$('done').hidden=true;$('coForm').hidden=false;paintSummary();paintPay();window.scrollTo(0,0)}
+  else if(location.hash.length>1){var t=document.querySelector(location.hash);if(t)setTimeout(function(){t.scrollIntoView()},0)}
+  updateBar();
+}
+window.addEventListener('hashchange',route);
+
+var b=$('burger'),n=$('nav');
+b.onclick=function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+n.onclick=function(){n.classList.remove('open');b.setAttribute('aria-expanded',false)};
+
+(function(){
+  var st='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  var ic={
+    Instagram:'<svg viewBox="0 0 24 24" '+st+' aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    TikTok:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>',
+    Call:'<svg viewBox="0 0 24 24" '+st+' aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+    Email:'<svg viewBox="0 0 24 24" '+st+' aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
+  };
+  var links=[['Instagram',CONFIG.instagram,1],['TikTok',CONFIG.tiktok,1],['Call','tel:'+CONFIG.bizPhone,0],['Email','mailto:'+CONFIG.bizEmail,0]];
+  $('social').innerHTML=links.map(function(l){return '<a href="'+esc(l[1])+'" aria-label="'+(l[2]?l[0]+' (opens in a new tab)':l[0]+' '+esc(l[0]==='Call'?CONFIG.bizPhone:CONFIG.bizEmail))+'"'+(l[2]?' target="_blank" rel="noopener"':'')+'>'+ic[l[0]]+'</a>'}).join('');
+  $('contact').innerHTML='<a href="tel:'+esc(CONFIG.bizPhone)+'">'+esc(CONFIG.bizPhone)+'</a><a href="mailto:'+esc(CONFIG.bizEmail)+'">'+esc(CONFIG.bizEmail)+'</a>';
+})();
+refresh();route();
+
+/* ---- menu from Google Sheets (only when CONFIG.menuSheetUrl is set) ----
+   Columns: Name | Category | Price | In stock | Show on menu | Description | Popup description | Photo | Includes | Removable | Extras
+   List cells are separated by commas or new lines. Prices on list items go at the end: "Extra drumstick +3", "Chicken -2", "Shito free". */
+function parseCSV(t){
+  var rows=[],row=[],f='',q=false,i,c;
+  for(i=0;i<t.length;i++){
+    c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===','){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  return rows;
+}
+function yes(v,def){v=String(v||'').trim().toLowerCase();if(!v)return def;return !/^(no|n|false|0|out|sold out|soldout|hide|hidden)$/.test(v)}
+function listCell(v){return String(v||'').split(/[\n,;]+/).map(function(x){return x.trim()}).filter(Boolean)}
+/* "Extra drumstick +3" -> 'Extra drumstick <b>+$3.00</b>' */
+function itemHTML(x,sign){
+  var m=x.match(/^(.*?)\s+(free|[+\-−]?\s*\$?\s*\d+(?:\.\d+)?)$/i);
+  if(!m)return esc(x);
+  var p=m[2];
+  if(/free/i.test(p))return esc(m[1])+' <b>Free</b>';
+  var n=price(p);
+  return n?esc(m[1])+' <b>'+(sign<0?'-':'+')+money(n)+'</b>':esc(m[1]);
+}
+/* Google Drive share links -> a direct image link */
+function photoURL(u){
+  u=String(u||'').trim();
+  var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1000':u;
+}
+function sheetToHTML(rows){
+  var head=rows.shift().map(function(h){return h.trim().toLowerCase()});
+  function col(r,names){for(var k=0;k<names.length;k++){var i=head.indexOf(names[k]);if(i>=0)return (r[i]||'').trim()}return ''}
+  var h='',n=0;
+  rows.forEach(function(r){
+    var name=col(r,['name','dish']);
+    if(!name||!yes(col(r,['show on menu','show']),true))return;
+    var desc=col(r,['description']),pdesc=col(r,['popup description'])||desc,photo=photoURL(col(r,['photo','image'])),
+        inc=listCell(col(r,['includes'])),rmv=listCell(col(r,['removable','remove'])),ext=listCell(col(r,['extras'])),
+        stock=yes(col(r,['in stock','stock','available']),true);
+    h+='<article class="dish" data-cat="'+esc(col(r,['category']))+'"'+(stock?'':' data-stock="out"')+'>';
+    if(photo)h+='<img class="dish-img" src="'+esc(photo)+'" alt="'+esc(name)+'" loading="lazy">';
+    h+='<h3 class="dish-name">'+esc(name)+'</h3><p class="dish-desc">'+esc(desc)+'</p><p class="dish-price">'+money(price(col(r,['price'])))+'</p>';
+    h+='<div class="dish-popup" hidden><p class="popup-desc">'+esc(pdesc)+'</p>';
+    if(inc.length)h+='<h4>'+esc(dlgText('incTitle','This plate includes:'))+'</h4><ul class="popup-includes">'+inc.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+    if(rmv.length)h+='<h4>'+esc(dlgText('rmvTitle','Remove items:'))+'</h4><p>'+esc(dlgText('rmvHint','Tap anything you don\'t want on your plate.'))+'</p><ul class="popup-remove">'+rmv.map(function(x){return '<li>'+itemHTML(x,-1)+'</li>'}).join('')+'</ul>';
+    if(ext.length)h+='<h4>'+esc(dlgText('extTitle','Add extras:'))+'</h4><ul class="popup-extras">'+ext.map(function(x){return '<li>'+itemHTML(x,1)+'</li>'}).join('')+'</ul>';
+    h+='</div></article>';n++;
+  });
+  return n?h:'';
+}
+(function loadSheet(){
+  var url=(CONFIG.menuSheetUrl||'').trim();if(!url)return;
+  grid.classList.add('loading');
+  var timer=setTimeout(function(){grid.classList.remove('loading')},6000);
+  fetch(url+(url.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()})
+    .then(function(t){
+      var html=sheetToHTML(parseCSV(t));
+      if(!html)throw new Error('no dishes found in the sheet');
+      grid.innerHTML=html;readMenu();loadCart();save();applyFilter();refresh();
+    })
+    .catch(function(e){if(window.console)console.warn('Menu sheet not loaded, using the menu in index.html:',e.message)})
+    .then(function(){clearTimeout(timer);grid.classList.remove('loading')});
+})();
+</script>
+</body>
+</html>
